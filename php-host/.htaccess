@@ -1,0 +1,12 @@
+# 可选：让 /api/xxx 路由到 PHP 后端（前端已改用 ?action= 方式，不依赖本文件）
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^api/(.*)$ TVBox接口编辑器.php?action=$1 [QSA,L]
+</IfModule>
+
+# 静态资源缓存
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
